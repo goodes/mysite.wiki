@@ -136,7 +136,7 @@ In jupter notebook, test out the following
     camper['city'] = 'Jerusalem'
     print camper['city']
     ```
-1. Poping
+1. Pop()' ing
 
     ```
     print len(camper)
@@ -162,3 +162,100 @@ In jupter notebook, test out the following
    ```
    
 ## More HTML Tags
+### Tables
+When we want to add a table to HTML we specify with the `<table>` tag and then within the table, we specify rows `<tr> ... </tr>` and within a row, we specify the table cells `<td>... </td>`. There is a special kind of cell called a header, which we use `<th>` instead of `<td>`
+
+For example
+
+```
+<table>
+<tr>
+   <th>Age</th><th>Name</th><th>Year</th>
+</tr>
+<tr>
+  <td>21</td><td>Fred</td><td>1996</td>
+</tr>
+<tr>
+  <td>25</td><td>Fred</td><td>1992</td>
+</tr>
+</table>
+```
+
+would look like
+
+<table>
+<tr>
+   <th>Age</th>
+   <th>Name</th>
+   <th>Year</th>
+</tr>
+<tr>
+  <td>21</td>
+  <td>Fred</td>
+  <td>1996</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td>Fred</td>
+  <td>1992</td>
+</tr>
+</table>
+
+
+We can also embed a table within a table 
+
+```
+<table>
+<tr>
+  <td valign="top">
+    <table><tr><th>1</th><th>2</th></tr></table>
+  </td>
+  <td>
+    <table>
+       <tr><th>1</th><th>2</th></tr>
+       <tr><td>3</td><td>4</td></tr>
+       <tr><td>5</td><th>6</th></tr>
+    </table>
+  </td>
+  <td valign="bottom">
+    <table><tr><th>1</th><th>2</th></tr></table>
+  </td>
+</tr>
+</table>
+```
+
+So that we get the below. 
+
+<table>
+<tr>
+  <td valign="top">
+    <table><tr><th>1</th><th>2</th></tr></table>
+  </td>
+  <td>
+    <table>
+       <tr><th>1</th><th>2</th></tr>
+       <tr><td>3</td><td>4</td></tr>
+       <tr><td>5</td><th>6</th></tr>
+    </table>
+  </td>
+  <td valign="bottom">
+    <table><tr><th>1</th><th>2</th></tr></table>
+  </td>
+</tr>
+</table>
+
+Note
+
+1. that in the `<td>` or `<th>` we can define the vertical alignment (`valign`) to be `top` or `bottom`.
+1. we can also specify the `width` of a cell in pixels e.g. `<td width=50>`.
+
+For more information see [https://www.w3schools.com/tags/tag_table.asp](https://www.w3schools.com/tags/tag_table.asp)
+
+### Font
+We can use the `<font>` tag to override the font size, color and other options. You can see the full set of options here [https://www.w3schools.com/tags/tag_font.asp](https://www.w3schools.com/tags/tag_font.asp)
+
+**_Examples:_**
+
+* Set color red `<font color="red">sample text</font>` - <font color="red">sample text</font>
+* Set the font size to be 12 pixels `<font size=10>sample text</font>` - <font size=10>sample text</font>
+* `<font size=10 color="green">sample text</font>` - <font size=10 color="green">sample text</font>
