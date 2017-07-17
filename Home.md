@@ -5,7 +5,7 @@ We are going to build a web application for the game Hangman and deploy it on py
 
 When the user first goes to the web site they will see the following screen
 
-![](images/start300.png)
+![](./images/start300.png)
 
 As the user clicks on a letter
 
