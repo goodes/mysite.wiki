@@ -30,7 +30,7 @@ Otherwise, if they loose
 In order to get ready, we'll first need to learn a few things
 
 * Python dictionaries
-* How to do tables in HTML
+* How to do tables in HTML and other formatting
 * Flask
    * Overview
    * Matching URIs
@@ -160,3 +160,5 @@ In jupter notebook, test out the following
    for key, value in sorted(camper.items()):
       print "%s --> %s" % (key, value)
    ```
+   
+## More HTML Tags
