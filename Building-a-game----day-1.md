@@ -380,7 +380,7 @@ def choose(letter):
 
 1. Save the following code
 2. Open your browser to [http://127.0.0.1:5000/choose/a](http://127.0.0.1:5000/choose/a) the browser should say `The letter you choose is a`
-3. Play with different values and see what happens.
+3. Play with different values instead of `a` (e.g. [http://127.0.0.1:5000/choose/c](http://127.0.0.1:5000/choose/c))and see what happens.
 
 Read the rest of the [routing](http://flask.pocoo.org/docs/0.12/quickstart/#routing) section.
 
