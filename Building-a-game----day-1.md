@@ -409,13 +409,13 @@ Lets start with a simple example.
 	```
 1. To use templates in flask, we need to import from flask the `render_template` function. Then we can use it in index(). Make the following changes and save it.
 
-	<pre>
-	from flask import Flask<font color="red">, render_template</font>
+	```
+	from flask import Flask, render_template
 	app = Flask(__name__)
 	
 	@app.route('/')
 	def index():
-	    <font color="red">return render_template('main.html')</font>
+	    return render_template('main.html')
 	
 	@app.route('/start')
 	def start():
@@ -425,8 +425,8 @@ Lets start with a simple example.
 	def choose(letter):
 	    # show the user profile for that user
 	    return 'The letter you choose is %s' % letter
+	```
 	
-	</pre>
 1. Open your browser to [http://127.0.0.1:5000/](127.0.0.1:5000/), it should now say `Welcome!`.
 
 
@@ -447,11 +447,11 @@ and save it, when we refresh the page, it will now show nothing.
 
 Now lets pass a value to the template. 
 
-<pre>
-	@app.route('/')
-	def index():
-	    return render_template('main.html'<font color="red">, the_heading="Hello"</font>)
-</pre>
+```
+@app.route('/')
+def index():
+    return render_template('main.html', the_heading="Hello")
+```
 
 Once we save it and reload the browser, it now says "Hello".
 
@@ -511,14 +511,14 @@ Lets update the html
 
 So if we pass in a list, for each item in the list, it will generate a new `<li>{{ item }}</li>` line.
 
-<pre>
+```
 from flask import Flask, render_template
 app = Flask(__name__)
 
 @app.route('/')
 def index():
-    return render_template('main.html', the_heading="Hello"<font color="red">,
-            items=['a', 'second', '7', 'item4']</font>)
+    return render_template('main.html', the_heading="Hello",
+            items=['a', 'second', '7', 'item4'])
 
 @app.route('/start')
 def start():
@@ -528,7 +528,7 @@ def start():
 def choose(letter):
     # show the user profile for that user
     return 'The letter you choose is %s' % letter
-</pre>
+```
 
 Save and reload and we get
 
@@ -588,13 +588,14 @@ and 'main.html' to
 </html>
 ```
 
+
 1. Go to [http://127.0.0.1:5000/](127.0.0.1:5000/) - there should not be a saved letter.
 2. Go to [http://127.0.0.1:5000/choose/a](127.0.0.1:5000/choose/a) and back to  http://127.0.0.1:5000/](127.0.0.1:5000/) and now it should say `Your last choice was a`
 3. try calling `/choose/' with other values and go back to [http://127.0.0.1:5000/](127.0.0.1:5000/)
 
 What is happening is that when we go to the [http://127.0.0.1:5000/choose/a](127.0.0.1:5000/choose/a) it is updating the session and sending back to us as a session cookie. As we can see in <font color='red'>red</font> it is sending back encrpyted session data.
 
-<pre>
+```
 The letter you choose is a
 (E:\Anaconda2) C:\Users\Student>curl -v 127.0.0.1:5000/choose/a
 *   Trying 127.0.0.1...
@@ -609,13 +610,13 @@ The letter you choose is a
 < HTTP/1.0 200 OK
 < Content-Type: text/html; charset=utf-8
 < Content-Length: 26
-< <font color='red'>Set-Cookie: session=eyJsZXR0ZXIiOiJhIn0.DE9ZNA.7mDzVTBZk071Ziy3rzKAh74CGVk; HttpOnly; Path=/</font>
+< <font color='red'>Set-Cookie: session=eyJsZXR0ZXIiOiJhIn0.DE9ZNA.7mDzVTBZk071Ziy3rzKAh74CGVk; HttpOnly; Path=/
 < Server: Werkzeug/0.12.2 Python/2.7.13
 < Date: Tue, 18 Jul 2017 08:32:52 GMT
 <
 The letter you choose is a* Curl_http_done: called premature == 0
 * Closing connection 0
-</pre>
+```
 
 
 
