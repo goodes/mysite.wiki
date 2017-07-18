@@ -313,7 +313,7 @@ In order to write the game, we'll be using some special features of Flask
     127.0.0.1 - - [18/Jul/2017 09:48:24] "GET / HTTP/1.1" 200 -
     127.0.0.1 - - [18/Jul/2017 09:48:24] "GET /favicon.ico HTTP/1.1" 404 -
     ```
-	1. Now change line 6 so that it now says, and SAVE THE FILE
+1. Now change line 6 so that it now says, and SAVE THE FILE
 	
 	```
 	@app.route('/')
