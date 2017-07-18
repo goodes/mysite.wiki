@@ -424,7 +424,7 @@ Lets start with a simple example.
 	@app.route('/choose/<letter>')
 	def choose(letter):
 	    # show the user profile for that user
-	    return 'The letter you choose is %s' % letter
+	    return 'The letter you chose is %s' % letter
 	```
 	
 1. Open your browser to [http://127.0.0.1:5000/](http://127.0.0.1:5000/), it should now say `Welcome!`.
@@ -527,7 +527,7 @@ def start():
 @app.route('/choose/<letter>')
 def choose(letter):
     # show the user profile for that user
-    return 'The letter you choose is %s' % letter
+    return 'The letter you chose is %s' % letter
 ```
 
 Save and reload and we get
@@ -568,7 +568,7 @@ def start():
 def choose(letter):
     # show the user profile for that user
     session['letter'] = letter
-    return 'The letter you choose is %s' % letter
+    return 'The letter you chose is %s' % letter
 ```
 
 and 'main.html' to 
@@ -593,7 +593,7 @@ and 'main.html' to
 2. Go to [http://127.0.0.1:5000/choose/a](http://127.0.0.1:5000/choose/a) and back to  [http://127.0.0.1:5000/](http://127.0.0.1:5000/) and now it should say `Your last choice was a`
 3. try calling `/choose/' with other values and go back to [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
 
-What is happening is that when we go to the [http://127.0.0.1:5000/choose/a](http://127.0.0.1:5000/choose/a) it is updating the session and sending back to us as a session cookie. As we can see in <font color='red'>red</font> it is sending back encrpyted session data.
+What is happening is that when we go to the [http://127.0.0.1:5000/choose/a](http://127.0.0.1:5000/choose/a) it is updating the session and sending back to us as a session cookie. As we can see the line **`Set-Cookie: session=eyJsZXR0ZXIiOiJhIn0.DE9ZNA.7mDzVTBZk071Ziy3rzKAh74CGVk; HttpOnly; Path=`** it is sending back encrpyted session data.
 
 ```
 The letter you choose is a
@@ -610,7 +610,7 @@ The letter you choose is a
 < HTTP/1.0 200 OK
 < Content-Type: text/html; charset=utf-8
 < Content-Length: 26
-< <font color='red'>Set-Cookie: session=eyJsZXR0ZXIiOiJhIn0.DE9ZNA.7mDzVTBZk071Ziy3rzKAh74CGVk; HttpOnly; Path=/
+< Set-Cookie: session=eyJsZXR0ZXIiOiJhIn0.DE9ZNA.7mDzVTBZk071Ziy3rzKAh74CGVk; HttpOnly; Path=/
 < Server: Werkzeug/0.12.2 Python/2.7.13
 < Date: Tue, 18 Jul 2017 08:32:52 GMT
 <
@@ -626,7 +626,7 @@ Now we are going to update our app on github. We will save (commit) the current 
 
 1. Open github desktop
 2. make sure that `flask_app.py` and `templates\main.html` are selected.
-3. In _Summary_ enter a value, such as `initial`.
+3. In _Summary_ enter a value, such as `day1-initial`.
 4. Click on 'Commit to Master'
 5. Click on the Sync button in the top left corner
 
@@ -639,4 +639,57 @@ You should now see the new files on the web site.
 
 
 
+## PythonAnywhere
+
+### Create an account
+1. Go to (www.pythonanywhere.com)[www.pythonanywhere.com]
+1. Click on the green button "Start running Python online in less that a minute
+
+    ![](images/pa01.png)
+1. The click on the blue button "Create a beginner account"
+
+    ![](images/pa02.png)
+1. Enter a username (_**NOTE:**_ be careful you username will be used for the url username.pythonanywhere.com). Then add your email and passwords
+
+    ![](images/pa03.png)
+
+### Create your app
+
+1. Click on the "Web" tab and then click on "Add a new web app"
+
+    ![](images/pa04.png)
+1. Click "Next"
+
+    ![](images/pa05.png)
+1. Click on "Flask"
+
+    ![](images/pa06.png)
+1. Click on "Python 2.7"
+
+    ![](images/pa07.png)
+1. Click "Next"
+
+    ![](images/pa08.png)
+
+### Pulling your project from github
+
+1. Go to your github account (e.g. https://github.com/summer-camp/mysite) and click on the green button "Clone or Download". Make sure that the text in the window starts with `https` and click on the 'copy to clipboard' icon. This will copy the URL to the clipboard.
+
+    ![](images/pa10.png)
+1. Now go back to the pythonanywhere tab and click on "Consoles" and then "Bash".
+
+   ![](images/pa09.png)
+1. In the bash window, enter the following commands. _**NOTE:**_ use the URL that you copied, not the one below.
+
+    ```
+    mv mysite/ old_mysite
+    git clone https://github.com/summer-camp1/mysite.git
+    ```
+    You should see something like below. 
+    
+    ![](images/pa11.png)
+1. Once it done, click on the "Web" tab and then click on the green button "Reload camp.pythonanywhere.com"
+
+    ![](images/pa12.png)
+1. Now go to your site and see that it works.
 
