@@ -282,15 +282,15 @@ In order to write the game, we'll be using some special features of Flask
 1. Open atom and click on new folder and choose the `Desktop\camp\mysite` folder. e.g. ![](images/atom1.png)
 2. Right click on mysite, choose "New File" and call it `flask_app.py`.
 3. Paste the following code into the new file
-
-   ```
-   from flask import Flask
+	
+	```
+	from flask import Flask
 	app = Flask(__name__)
-
+	
 	@app.route('/')
 	def index():
 	    return 'Hello World!'
-   ```
+	```
 4. Now open your "Anaconda Prompt", can change directory to the mysite folder i.e. `cd Desktop\camp\mysite`
 5. Now run the following commands
 	 * `set PYTHONPATH=.` - tells python that the files that we are interested in, are sitting in the local folder (i.e. `.`)
@@ -587,6 +587,55 @@ and 'main.html' to
   </body>
 </html>
 ```
+
+1. Go to [http://127.0.0.1:5000/](127.0.0.1:5000/) - there should not be a saved letter.
+2. Go to [http://127.0.0.1:5000/choose/a](127.0.0.1:5000/choose/a) and back to  http://127.0.0.1:5000/](127.0.0.1:5000/) and now it should say `Your last choice was a`
+3. try calling `/choose/' with other values and go back to [http://127.0.0.1:5000/](127.0.0.1:5000/)
+
+What is happening is that when we go to the [http://127.0.0.1:5000/choose/a](127.0.0.1:5000/choose/a) it is updating the session and sending back to us as a session cookie. As we can see in <font color='red'>red</font> it is sending back encrpyted session data.
+
+<pre>
+The letter you choose is a
+(E:\Anaconda2) C:\Users\Student>curl -v 127.0.0.1:5000/choose/a
+*   Trying 127.0.0.1...
+* TCP_NODELAY set
+* Connected to 127.0.0.1 (127.0.0.1) port 5000 (#0)
+> GET /choose/a HTTP/1.1
+> Host: 127.0.0.1:5000
+> User-Agent: curl/7.52.1
+> Accept: */*
+>
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Content-Type: text/html; charset=utf-8
+< Content-Length: 26
+< <font color='red'>Set-Cookie: session=eyJsZXR0ZXIiOiJhIn0.DE9ZNA.7mDzVTBZk071Ziy3rzKAh74CGVk; HttpOnly; Path=/</font>
+< Server: Werkzeug/0.12.2 Python/2.7.13
+< Date: Tue, 18 Jul 2017 08:32:52 GMT
+<
+The letter you choose is a* Curl_http_done: called premature == 0
+* Closing connection 0
+</pre>
+
+
+
+## Deploying your app
+
+Now we are going to update our app on github. We will save (commit) the current files and then sync them with site.
+
+1. Open github desktop
+2. make sure that `flask_app.py` and `templates\main.html` are selected.
+3. In _Summary_ enter a value, such as `initial`.
+4. Click on 'Commit to Master'
+5. Click on the Sync button in the top left corner
+
+![](images/github1.png)
+
+Now right click on mysite, choose on "View on Github" and github should open in your browser.
+
+You should now see the new files on the web site.
+
+
 
 
 
