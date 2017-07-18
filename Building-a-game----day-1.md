@@ -307,7 +307,7 @@ In order to write the game, we'll be using some special features of Flask
 	 * Debugger PIN: 785-459-492
 	 * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
     ``` 
-1. Open your browser to `http://127.0.0.1:5000/`, you should see output like below. It says that your browser requested the URI `/` and also `/favicon.ico`.
+1. Open your browser to [http://127.0.0.1:5000/](http://127.0.0.1:5000/), you should see output like below. It says that your browser requested the URI `/` and also `/favicon.ico`.
 
     ```
     127.0.0.1 - - [18/Jul/2017 09:48:24] "GET / HTTP/1.1" 200 -
