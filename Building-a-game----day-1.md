@@ -590,7 +590,7 @@ and 'main.html' to
 
 
 1. Go to [http://127.0.0.1:5000/](127.0.0.1:5000/) - there should not be a saved letter.
-2. Go to [http://127.0.0.1:5000/choose/a](127.0.0.1:5000/choose/a) and back to  http://127.0.0.1:5000/](127.0.0.1:5000/) and now it should say `Your last choice was a`
+2. Go to [http://127.0.0.1:5000/choose/a](127.0.0.1:5000/choose/a) and back to  [http://127.0.0.1:5000/](127.0.0.1:5000/) and now it should say `Your last choice was a`
 3. try calling `/choose/' with other values and go back to [http://127.0.0.1:5000/](127.0.0.1:5000/)
 
 What is happening is that when we go to the [http://127.0.0.1:5000/choose/a](127.0.0.1:5000/choose/a) it is updating the session and sending back to us as a session cookie. As we can see in <font color='red'>red</font> it is sending back encrpyted session data.
