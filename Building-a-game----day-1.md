@@ -259,3 +259,334 @@ We can use the `<font>` tag to override the font size, color and other options. 
 * Set color red `<font color="red">sample text</font>` - <font color="red">sample text</font>
 * Set the font size to be 12 pixels `<font size=10>sample text</font>` - <font size=10>sample text</font>
 * `<font size=10 color="green">sample text</font>` - <font size=10 color="green">sample text</font>
+
+
+
+
+## Flask
+We are using flask as our Python Web Framework. The website for Flask is [http://flask.pocoo.org/](http://flask.pocoo.org/). Flask allows you to get a web server up very quickly without needed to write lots of code first.
+
+You can look at the documentation here - [http://flask.pocoo.org/docs/0.12/](http://flask.pocoo.org/docs/0.12/)
+
+In order to write the game, we'll be using some special features of Flask
+
+* [Routing](http://flask.pocoo.org/docs/0.12/quickstart/#routing) - how to deal with URLs and to extract the information that we need
+* Templates - A nice way to dynamically build the web page
+* Static Files - files such as images that we need to download from the server
+* Session - A way to identify different users on the web site
+
+
+#### Setting Up
+
+1. You should have downloaded your mysite project from your github account to `Desktop\camp\mysite`.
+1. Open atom and click on new folder and choose the `Desktop\camp\mysite` folder. e.g. ![](images/atom1.png)
+2. Right click on mysite, choose "New File" and call it `flask_app.py`.
+3. Paste the following code into the new file
+
+   ```
+   from flask import Flask
+	app = Flask(__name__)
+
+	@app.route('/')
+	def index():
+	    return 'Hello World!'
+   ```
+4. Now open your "Anaconda Prompt", can change directory to the mysite folder i.e. `cd Desktop\camp\mysite`
+5. Now run the following commands
+	 * `set PYTHONPATH=.` - tells python that the files that we are interested in, are sitting in the local folder (i.e. `.`)
+    * `set FLASK_APP=flask_app` - this will tell flask that the `app` object can my found in the python file flask_app
+    * `set FLASK_DEBUG=1` - this will tell flask to reload the server when we change a file
+1. Now run the server with `flask run`, you should see output like
+
+    ```
+    (E:\Anaconda2) C:\Users\Student\Desktop\camp\mysite>flask run
+	 * Serving Flask app "flask_app"
+	 * Forcing debug mode on
+	 * Restarting with stat
+	 * Debugger is active!
+	 * Debugger PIN: 785-459-492
+	 * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+    ``` 
+1. Open your browser to `http://127.0.0.1:5000/`, you should see output like below. It says that your browser requested the URI `/` and also `/favicon.ico`.
+
+    ```
+    127.0.0.1 - - [18/Jul/2017 09:48:24] "GET / HTTP/1.1" 200 -
+    127.0.0.1 - - [18/Jul/2017 09:48:24] "GET /favicon.ico HTTP/1.1" 404 -
+    ```
+1. Now change line 6 so that it now says, and SAVE THE FILE
+
+   ```
+   	@app.route('/')
+	def index():
+       return 'Here is a new line!'
+   ```
+   
+   The output in the Anaconda prompt should now say
+   
+   ```
+   * Detected change in 'C:\\Users\\Student\\Desktop\\camp\\mysite\\flask_app.py',reloading
+	* Restarting with stat
+ 	* Debugger is active!
+ 	* Debugger PIN: 785-459-492
+ 	* Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+   ```
+1. Reload the browser, you should now see the change.
+
+_**Great - now we have flask running on your laptop and it auto reloads!!**_
+
+
+#### Routing
+If you read the documentation at [http://flask.pocoo.org/docs/0.12/quickstart/#routing](http://flask.pocoo.org/docs/0.12/quickstart/#routing) you will see that we specify routes to have flask behave differently depending on the different URLs.
+
+If we want to also act on the URI "/start", we would add a new function to handle it, and above it define the decorator `@app.route('/start')`. Lets add a new function called `start` as follows
+
+```
+from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return 'Here is a new line!'
+
+@app.route('/start')
+def start():
+    return 'Lets start a new game!'
+``` 
+
+1. save it
+2. open your browser to [http://127.0.0.1:5000/start](http://127.0.0.1:5000/start), the browser should say `Lets start a new game!`
+3. open your browser to [http://127.0.0.1:5000/](127.0.0.1:5000/) it should say `Here is a new line!`
+
+We can also add **variables** i.e. flask can convert part of the path/route into variables so that we pass it to our function.
+
+```
+from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return 'Here is a new line!'
+
+@app.route('/start')
+def start():
+    return 'Lets start a new game!'
+
+@app.route('/choose/<letter>')
+def choose(letter):
+    # show the user profile for that user
+    return 'The letter you choose is %s' % letter
+
+``` 
+
+1. Save the following code
+2. Open your browser to [http://127.0.0.1:5000/choose/a](http://127.0.0.1:5000/choose/a) the browser should say `The letter you choose is a`
+3. Play with different values and see what happens.
+
+Read the rest of the [routing](http://flask.pocoo.org/docs/0.12/quickstart/#routing) section.
+
+
+#### Templates
+Flask uses a library called Jinja to create templates. Templates allow us to create our HTML and enter values when the user requests the page.
+
+Documentation -
+
+* This is the Jinja website - [http://jinja.pocoo.org/](http://jinja.pocoo.org/)
+* This describes how to build templates [http://jinja.pocoo.org/docs/2.9/templates/](http://jinja.pocoo.org/docs/2.9/templates/)
+
+Lets start with a simple example.
+
+1. In atom, right click on mysite, choose "New File" and call it "templates".
+2. Right click on the "templates" folder, choose "New File" and choose "main.html". (NOTE: it may say `templates\main.html`).
+3. Open the main.html file and enter the following html and save it.
+
+	```
+	<html>
+	  <head><title>Title</title></head>
+	  <body>
+	    <h1>Welcome!</h1>
+	  </body>
+	</html>
+	```
+1. To use templates in flask, we need to import from flask the `render_template` function. Then we can use it in index(). Make the following changes and save it.
+
+	<pre>
+	from flask import Flask<font color="red">, render_template</font>
+	app = Flask(__name__)
+	
+	@app.route('/')
+	def index():
+	    <font color="red">return render_template('main.html')</font>
+	
+	@app.route('/start')
+	def start():
+	    return 'Lets start a new game!'
+	
+	@app.route('/choose/<letter>')
+	def choose(letter):
+	    # show the user profile for that user
+	    return 'The letter you choose is %s' % letter
+	
+	</pre>
+1. Open your browser to [http://127.0.0.1:5000/](127.0.0.1:5000/), it should now say `Welcome!`.
+
+
+##### Variables (Expressions)
+
+We can pass a variable to the template, and display it using `{{ variable_name }}`. So if we change the template to be
+
+```
+<html>
+  <head><title>Title</title></head>
+  <body>
+    <h1>{{ the_heading }}</h1>
+  </body>
+</html>
+```
+
+and save it, when we refresh the page, it will now show nothing.
+
+Now lets pass a value to the template. 
+
+<pre>
+	@app.route('/')
+	def index():
+	    return render_template('main.html'<font color="red">, the_heading="Hello"</font>)
+</pre>
+
+Once we save it and reload the browser, it now says "Hello".
+
+> You can pass in as many variables as you want.
+
+##### Statements
+We can also add logic to template. Suppose we want to add a new bulleted item for each item in the list.
+
+First update `main.html` to add a list
+
+```
+<html>
+  <head><title>Title</title></head>
+  <body>
+    <h1>{{ the_heading }}</h1>
+    <ul>
+      <li>item1</li>
+      <li>item2</li>
+      <li>item3</li>
+    </ul>
+  </body>
+</html>
+```
+
+Now when we reload the page we see a bulleted list.
+
+_**NOTE:**_ 
+
+1. If we pass in a dict, rather the using python notation of `my_dict['key_name']`, we use a dot, so in Jinja it would be `{{ my_dict.key_name }}`
+1. Expressions also support some functions, e.g. `{{ the_heading.upper() }}` will convert it uppercase.
+
+![](images/bullet1.png)
+
+Jinja supports for loops almost the same way as python. When we use logic as use `{% logic %}`. To loop over the values in a list, we do
+
+```
+{% for item in items %}
+  Do something with {{ item }}.
+{% endfor %}
+```
+
+Lets update the html
+
+```
+<html>
+  <head><title>Title</title></head>
+  <body>
+    <h1>{{ the_heading }}</h1>
+    <ul>
+	    {% for item in items %}
+       <li>{{ item }}</li>
+       {% endfor %}
+    </ul>
+  </body>
+</html>
+```
+
+So if we pass in a list, for each item in the list, it will generate a new `<li>{{ item }}</li>` line.
+
+<pre>
+from flask import Flask, render_template
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return render_template('main.html', the_heading="Hello"<font color="red">,
+            items=['a', 'second', '7', 'item4']</font>)
+
+@app.route('/start')
+def start():
+    return 'Lets start a new game!'
+
+@app.route('/choose/<letter>')
+def choose(letter):
+    # show the user profile for that user
+    return 'The letter you choose is %s' % letter
+</pre>
+
+Save and reload and we get
+
+![](images/bullet2.png)
+
+#### Sessions
+Sessions is a special feature of flask, that stores information about the user in the user's browser. This was we can tell apart different users on the web site and also keep the users state.
+
+The classic case of using a session if to store a user's credentials when they log in.
+
+We'll use a session in the game to store the users game state. This way when two users come to the web site, they will each have their own state.
+
+1. We need to import `session` from flask.
+2. In order for flask to use sessions, we need to create a secret key. Flask uses this to encrypt the data stored in the browser cookie.
+2. We use session like a dictionary.
+
+Lets see this in action
+
+change flask_app.py to 
+
+```
+from flask import Flask, render_template, session
+app = Flask(__name__)
+app.config['SECRET_KEY'] = b'2782kjh2kjsy89211'
+
+@app.route('/')
+def index():
+    return render_template('main.html', the_heading="Hello",
+            items=['a', 'second', '7', 'item4'],
+            session=session)
+
+@app.route('/start')
+def start():
+    return 'Lets start a new game!'
+
+@app.route('/choose/<letter>')
+def choose(letter):
+    # show the user profile for that user
+    session['letter'] = letter
+    return 'The letter you choose is %s' % letter
+```
+
+and 'main.html' to 
+
+```
+<html>
+  <head><title>Title</title></head>
+  <body>
+    <h1>{{ the_heading }}</h1>
+    <ul>
+	    {% for item in items %}
+       <li>{{ item }}</li>
+       {% endfor %}
+    </ul>
+    <p>Your last choice was {{ session.letter }}
+  </body>
+</html>
+```
+
+
+
