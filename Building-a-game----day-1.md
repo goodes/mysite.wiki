@@ -633,8 +633,10 @@ Now we are going to update our app on github. We will save (commit) the current 
 ![](images/github1.png)
 
 Now right click on mysite, choose on "View on Github" and github should open in your browser.
+![](images/github2.png)
 
-You should now see the new files on the web site.
+You should now see the new files on the web site have changed
+![](images/github3.png)
 
 
 
