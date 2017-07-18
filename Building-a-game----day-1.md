@@ -357,7 +357,7 @@ def start():
 2. open your browser to [http://127.0.0.1:5000/start](http://127.0.0.1:5000/start), the browser should say `Lets start a new game!`
 3. open your browser to [http://127.0.0.1:5000/](127.0.0.1:5000/) it should say `Here is a new line!`
 
-We can also add **variables** i.e. flask can convert part of the path/route into variables so that we pass it to our function.
+We can also add **variables** i.e. flask can convert part of the path/route into variables so that we pass it to our function. Update `flask_app.py` so that it now says
 
 ```
 from flask import Flask
