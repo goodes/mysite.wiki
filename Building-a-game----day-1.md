@@ -395,7 +395,7 @@ Documentation -
 
 Lets start with a simple example.
 
-1. In atom, right click on mysite, choose "New File" and call it "templates".
+1. In atom, right click on mysite, choose "New Folder" and call it "templates".
 2. Right click on the "templates" folder, choose "New File" and choose "main.html". (NOTE: it may say `templates\main.html`).
 3. Open the main.html file and enter the following html and save it.
 
