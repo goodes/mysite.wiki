@@ -69,3 +69,13 @@ Lets store the game state in a dictionary. We'll keep the following values
     telephone
     carnival
     ```
+    
+ #### The Game
+ Now we're going to edit `game.py`
+ 1. Let's define the constants that we are going to use. Constants are variables that we do not expect to change. So we use UPPERCASE for their names. Paste the following into `game.py`
+
+	```
+	WORD_FILE = os.path.abspath(os.path.join(os.path.split(__file__)[0], "words.txt"))
+	LETTERS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+	           'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+	```
